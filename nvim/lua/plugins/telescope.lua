@@ -29,6 +29,10 @@ return {
 			local preview_utils = require("telescope.previewers.utils")
 
 			preview_utils.ts_highlighter = function(bufnr, ft)
+				if type(ft) ~= "string" or ft == "" then
+					return false
+				end
+
 				local lang = vim.treesitter.language.get_lang(ft) or ft
 
 				if not lang or lang == "" then

@@ -1,5 +1,3 @@
-vim.keymap.set("n", "<leader>cd", vim.cmd.Ex, { desc = "Open netrw" })
-
 local opts = {
 	noremap = true,
 	silent = true,

@@ -1,14 +1,5 @@
 return {
 	{
-		"norcalli/nvim-colorizer.lua",
-		config = function()
-			require("colorizer").setup(nil, {
-				rgb_fn = true,
-				hsl_fn = true,
-			})
-		end,
-	},
-	{
 		"folke/flash.nvim",
 		event = "VeryLazy",
 		opts = {},

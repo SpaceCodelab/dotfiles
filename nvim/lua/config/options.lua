@@ -57,7 +57,9 @@ vim.opt.isfname:append("@-@")
 vim.opt.pumblend = 0
 vim.opt.winblend = 0
 
-vim.keymap.set("n", "<leader>t", ":vsplit | terminal<CR>")
+-- vim.keymap.set("n", "<leader>t", "<cmd>vsplit | terminal<CR>")
+vim.keymap.set("n", "<leader>cd", vim.cmd.Ex, { desc = "Open netrw" })
+
 vim.opt.splitright = true
 
 -- snippets

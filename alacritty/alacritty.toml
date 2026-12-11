@@ -1,16 +1,94 @@
-[window]
-# opacity=0.9
-[window.padding]
-y = 0 
-x = 6  
-
-[font]
-# normal = { family = "Iosevka Nerd Font Mono", style = "Regular" }
-normal = { family = "Iosevka Nerd Font Mono", style = "Regular" }
-# size = 20
-size = 13
+[terminal.shell]
+program = "/usr/bin/fish"
 
 [general]
-import = [
-    "~/.config/alacritty/themes/themes/gruvbox_material_hard_dark.toml"
-]
+live_config_reload = true
+
+# Font configuration
+[font]
+normal = { family = "Iosevka Nerd Font", style = "Medium" }
+bold = { family = "Iosevka Nerd Font", style = "Bold" }
+italic = { family = "Iosevka Nerd Font", style = "Italic" }
+bold_italic = { family = "Iosevka Nerd Font", style = "Bold Italic" }
+size = 14
+
+# Window padding
+[window]
+padding = { x = 15, y = 15 }
+decorations = "Full"
+opacity = 1.0
+
+[colors.primary]
+background = "#111111"
+foreground = "#d8d8d8"
+dim_foreground = "#b8b8b8"
+bright_foreground = "#f0f0f0"
+
+[colors.cursor]
+text = "#000000"
+cursor = "#d8d8d8"
+
+[colors.vi_mode_cursor]
+text = "#000000"
+cursor = "#e0e0e0"
+
+[colors.selection]
+text = "#000000"
+background = "#c8c8c8"
+
+[colors.search.matches]
+foreground = "#000000"
+background = "#b8b8b8"
+
+[colors.search.focused_match]
+foreground = "#000000"
+background = "#e0e0e0"
+
+[colors.hints.start]
+foreground = "#000000"
+background = "#d8d8d8"
+
+[colors.hints.end]
+foreground = "#000000"
+background = "#707070"
+
+[colors.footer_bar]
+background = "#202020"
+foreground = "#d8d8d8"
+
+[colors.line_indicator]
+foreground = "None"
+background = "None"
+
+[colors.normal]
+black = "#000000"
+red = "#909090"
+green = "#415237"
+yellow = "#99883f"
+blue = "#635a46"
+magenta = "#8f6a5a"
+cyan = "#516346"
+white = "#c7c7c7"
+
+[colors.bright]
+black = "#505050"
+red = "#ababab"
+green = "#a0a0a0"
+yellow = "#c6c6c6"
+blue = "#9a9a9a"
+magenta = "#b8b8b8"
+cyan = "#b8b8b8"
+white = "#f0f0f0"
+
+[colors.dim]
+black = "#000000"
+red = "#707070"
+green = "#415237"
+yellow = "#635a46"
+blue = "#505050"
+magenta = "#707070"
+cyan = "#8a8a8a"
+white = "#b8b8b8"
+
+[cursor]
+style = { shape = "Beam", blinking = "Off" }
