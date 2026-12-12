@@ -1,35 +1,76 @@
 # Linux console default colors
 
-# Default colors
 [colors.primary]
-background = '#000000'
-foreground = '#aaaaaa'
+background = "#14161b"
+foreground = "#E0E2EA"
+dim_foreground = "#C4C6CD"
+bright_foreground = "#E0E2EA"
 
-# Normal colors
+[colors.cursor]
+text = "#14161b"
+cursor = "#E0E2EA"
+
+[colors.vi_mode_cursor]
+text = "#14161b"
+cursor = "#E0E2EA"
+
+[colors.search.matches]
+foreground = "#14161b"
+background = "#6b5300"
+
+[colors.search.focused_match]
+foreground = "#14161b"
+background = "#fce094"
+
+[colors.footer_bar]
+foreground = "#14161b"
+background = "#7EDFDE"
+
+[colors.hints.start]
+foreground = "#14161b"
+background = "#E5ADB9"
+
+[colors.hints.end]
+foreground = "#14161b"
+background = "#7EDFDE"
+
+[colors.selection]
+text = "#E0E2EA"
+background = "#4f5258"
+
 [colors.normal]
-black   = '#000000'
-red     = '#aa0000'
-green   = '#00aa00'
-yellow  = '#aa5500'
-blue    = '#0000aa'
-magenta = '#aa00aa'
-cyan    = '#00aaaa'
-white   = '#aaaaaa'
+black = "#2c2e33"
+red = "#E5ADB9"
+green = "#A2DFC0"
+yellow = "#E3CA85"
+blue = "#95C5E5"
+magenta = "#E5B6E6"
+cyan = "#7EDFDE"
+white = "#C4C6CD"
 
-# Bright colors
 [colors.bright]
-black   = '#555555'
-red     = '#ff5555'
-green   = '#55ff55'
-yellow  = '#ffff55'
-blue    = '#5555ff'
-magenta = '#ff55ff'
-cyan    = '#55ffff'
-white   = '#ffffff'
+black = "#4f5258"
+red = "#FFC0B9"
+green = "#B4F6C0"
+yellow = "#FCE094"
+blue = "#A6DBFF"
+magenta = "#FFCAFF"
+cyan = "#8CF8F7"
+white = "#9b9ea4"
+
+[colors.dim]
+black = "#2c2e33"
+red = "#E5ADB9"
+green = "#A2DFC0"
+yellow = "#E3CA85"
+blue = "#95C5E5"
+magenta = "#E5B6E6"
+cyan = "#7EDFDE"
+white = "#C4C6CD"
 
 [window]
 decorations = "none"
-opacity = 0.8
+# opacity = 0.8
 
 [window.padding]
 x = 10
@@ -37,6 +78,7 @@ y = 10
 
 [font]
 size = 16.0
+offset = {x=-1, y=0}
 
 [font.normal]
 family = "JetBrainsMono Nerd Font"
