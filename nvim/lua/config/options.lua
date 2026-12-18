@@ -8,12 +8,13 @@ vim.g.netrw_banner = 0
 vim.opt.wrap = true
 vim.opt.linebreak = true
 vim.opt.list = false
+vim.g.have_nerd_font = true
 
 -- better yanking
 vim.opt.clipboard = "unnamedplus"
 vim.api.nvim_create_autocmd("TextYankPost", {
 	callback = function()
-		vim.highlight.on_yank()
+		vim.highlight.hl_op()
 	end,
 })
 

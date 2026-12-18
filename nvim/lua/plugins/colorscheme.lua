@@ -15,7 +15,7 @@ return {
 		priority = 1000,
 
 		config = function()
-			vim.cmd("colorscheme omni-ocean")
+			vim.cmd("colorscheme darkrose")
 		end,
 	},
 }
