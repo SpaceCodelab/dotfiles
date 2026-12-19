@@ -7,44 +7,59 @@ return {
 		branch = "main",
 
 		config = function()
-			-- Replaces `ensure_installed`
-			require("nvim-treesitter").install({
+			local parsers = {
+				-- Systems programming
 				"c",
 				"cpp",
+				"rust",
+				"go",
+				"odin",
+				"asm",
+
+				-- Scripting
 				"lua",
 				"vim",
 				"vimdoc",
-				"query",
 				"bash",
 				"python",
-				"rust",
-				"go",
+
+				-- Web development
 				"javascript",
 				"typescript",
 				"tsx",
 				"html",
 				"css",
+
+				-- Data and configuration
 				"json",
+				"sql",
+
+				-- Documentation
 				"markdown",
 				"markdown_inline",
 				"gitignore",
-				"odin",
-				"asm",
-			})
+				"query",
+			}
 
-			-- Replaces `highlight = { enable = true }` and `auto_install = true`
+			-- Install only explicitly selected parsers
+			require("nvim-treesitter").install(parsers)
+
+			-- Parser allowlist
+			local allowed = {}
+			for _, parser in ipairs(parsers) do
+				allowed[parser] = true
+			end
+
+			-- Enable highlighting only for allowed parsers
 			vim.api.nvim_create_autocmd("FileType", {
 				callback = function(args)
 					local lang = vim.treesitter.language.get_lang(args.match)
-					if not lang then
+
+					if not lang or not allowed[lang] then
 						return
 					end
 
-					if not pcall(vim.treesitter.start, args.buf, lang) then
-						pcall(function()
-							require("nvim-treesitter").install({ lang })
-						end)
-					end
+					pcall(vim.treesitter.start, args.buf, lang)
 				end,
 			})
 		end,
@@ -63,7 +78,6 @@ return {
 				},
 			})
 
-			-- Replaces `keymaps` inside `setup`
 			local select = require("nvim-treesitter-textobjects.select")
 
 			vim.keymap.set({ "x", "o" }, "af", function()
