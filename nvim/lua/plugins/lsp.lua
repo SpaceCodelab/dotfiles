@@ -1,47 +1,94 @@
 return {
+	----------------------------------------------------------------
+	-- Completion: blink.cmp
+	----------------------------------------------------------------
+	{
+		"saghen/blink.cmp",
+		version = "*",
+
+		dependencies = {
+			"L3MON4D3/LuaSnip",
+			"kristijanhusak/vim-dadbod-completion",
+		},
+
+		opts = {
+			keymap = {
+				preset = "default",
+
+				["<C-p>"] = { "select_prev" },
+				["<C-n>"] = { "select_next" },
+				["<C-y>"] = { "select_and_accept" },
+				["<C-Space>"] = { "show", "show_documentation", "hide_documentation" },
+			},
+
+			snippets = {
+				preset = "luasnip",
+			},
+
+			sources = {
+				default = {
+					"lsp",
+					"path",
+					"snippets",
+					"buffer",
+				},
+
+				per_filetype = {
+					sql = { "dadbod", "snippets", "buffer" },
+					mysql = { "dadbod", "snippets", "buffer" },
+					plsql = { "dadbod", "snippets", "buffer" },
+				},
+
+				providers = {
+					dadbod = {
+						name = "Dadbod",
+						module = "vim_dadbod_completion.blink",
+						score_offset = 10,
+					},
+				},
+			},
+
+			completion = {
+				documentation = {
+					auto_show = true,
+					auto_show_delay_ms = 300,
+					window = {
+						border = "rounded",
+					},
+				},
+
+				menu = {
+					border = "rounded",
+					draw = {
+						columns = {
+							{ "kind_icon" },
+							{ "label", gap = 1 },
+							{ "kind" },
+						},
+					},
+				},
+			},
+
+			appearance = {
+				nerd_font_variant = "mono",
+			},
+		},
+	},
+
+	----------------------------------------------------------------
+	-- LSP
+	----------------------------------------------------------------
 	{
 		"neovim/nvim-lspconfig",
 
 		dependencies = {
 			"williamboman/mason.nvim",
 			"williamboman/mason-lspconfig.nvim",
-			"onsails/lspkind.nvim",
-
-			-- Completion
-			"hrsh7th/nvim-cmp",
-			"hrsh7th/cmp-nvim-lsp",
-			"hrsh7th/cmp-buffer",
-			"hrsh7th/cmp-path",
-			"hrsh7th/cmp-cmdline",
-
-			-- Snippets
-			"L3MON4D3/LuaSnip",
-			"saadparwaiz1/cmp_luasnip",
-
-			-- LSP progress
+			"saghen/blink.cmp",
 			"j-hui/fidget.nvim",
 		},
 
 		config = function()
-			local cmp = require("cmp")
-			local lspkind = require("lspkind")
-
-			cmp.setup({
-				formatting = {
-					format = lspkind.cmp_format({
-						mode = "symbol_text", -- show symbol and text
-						maxwidth = 50,
-						ellipsis_char = "...",
-						show_labelDetails = true, -- show label details in popup (e.g., origin)
-					}),
-				},
-			})
-		end,
-
-		config = function()
-			local cmp = require("cmp")
-			local cmp_lsp = require("cmp_nvim_lsp")
-
 			----------------------------------------------------------------
 			-- Mason
 			----------------------------------------------------------------
@@ -57,16 +104,22 @@ return {
 					"tailwindcss",
 					"basedpyright",
 					"ruff",
+					"clangd",
+					"asm_lsp",
 				},
+
+				-- We explicitly enable servers below.
+				automatic_enable = false,
 			})
-			-- stylua is a formatter, not an LSP server; handled by conform.nvim
 
 			----------------------------------------------------------------
 			-- LSP capabilities
 			----------------------------------------------------------------
 
+			local capabilities = require("blink.cmp").get_lsp_capabilities()
+
 			vim.lsp.config("*", {
-				capabilities = cmp_lsp.default_capabilities(),
+				capabilities = capabilities,
 			})
 
 			----------------------------------------------------------------
@@ -81,6 +134,7 @@ return {
 
 				init_options = {
 					clangdFileStatus = true,
+
 					fallbackFlags = {
 						"-std=c++20",
 						"-Wall",
@@ -88,10 +142,8 @@ return {
 				},
 			})
 
-			vim.lsp.enable("clangd")
-
 			----------------------------------------------------------------
-			-- Assembly (NASM / GAS)
+			-- Assembly
 			----------------------------------------------------------------
 
 			vim.lsp.enable("asm_lsp")
@@ -110,8 +162,6 @@ return {
 				},
 			})
 
-			vim.lsp.enable("basedpyright")
-
 			vim.lsp.config("ruff", {
 				settings = {
 					ruff = {
@@ -120,7 +170,6 @@ return {
 				},
 			})
 
-			vim.lsp.enable("ruff")
 			----------------------------------------------------------------
 			-- Lua
 			----------------------------------------------------------------
@@ -143,7 +192,7 @@ return {
 							checkThirdParty = false,
 						},
 
-						-- Formatting is handled by Conform + Stylua
+						-- Formatting handled by Conform + Stylua.
 						format = {
 							enable = false,
 						},
@@ -151,67 +200,26 @@ return {
 				},
 			})
 
-			vim.lsp.enable("lua_ls")
-
 			----------------------------------------------------------------
-			-- Rust
+			-- Rust / Go / TypeScript / Tailwind
 			----------------------------------------------------------------
 
-			vim.lsp.enable("rust_analyzer")
-
-			----------------------------------------------------------------
-			-- Go
-			----------------------------------------------------------------
-
-			vim.lsp.enable("gopls")
-
-			----------------------------------------------------------------
-			-- TypeScript / JavaScript
-			----------------------------------------------------------------
-
-			vim.lsp.enable("vtsls")
-
-			----------------------------------------------------------------
-			-- Tailwind
-			----------------------------------------------------------------
-
-			vim.lsp.enable("tailwindcss")
+			vim.lsp.enable({
+				"clangd",
+				"lua_ls",
+				"rust_analyzer",
+				"gopls",
+				"vtsls",
+				"tailwindcss",
+				"basedpyright",
+				"ruff",
+			})
 
 			----------------------------------------------------------------
 			-- Fidget
 			----------------------------------------------------------------
 
 			require("fidget").setup()
-
-			----------------------------------------------------------------
-			-- Completion
-			----------------------------------------------------------------
-
-			cmp.setup({
-				snippet = {
-					expand = function(args)
-						require("luasnip").lsp_expand(args.body)
-					end,
-				},
-
-				mapping = cmp.mapping.preset.insert({
-					["<C-p>"] = cmp.mapping.select_prev_item(),
-					["<C-n>"] = cmp.mapping.select_next_item(),
-
-					["<C-y>"] = cmp.mapping.confirm({
-						select = true,
-					}),
-
-					["<C-Space>"] = cmp.mapping.complete(),
-				}),
-
-				sources = {
-					{ name = "nvim_lsp" },
-					{ name = "luasnip" },
-					{ name = "buffer" },
-					{ name = "path" },
-				},
-			})
 
 			----------------------------------------------------------------
 			-- Diagnostics
@@ -222,55 +230,49 @@ return {
 					focusable = false,
 					style = "minimal",
 					border = "rounded",
-					source = "always",
+					source = "if_many",
 					header = "",
 					prefix = "",
 				},
 			})
 
-			-- LSP keymaps on attach
+			----------------------------------------------------------------
+			-- LSP keymaps
+			----------------------------------------------------------------
+
+			local group = vim.api.nvim_create_augroup("UserLspConfig", { clear = true })
+
 			vim.api.nvim_create_autocmd("LspAttach", {
-				group = vim.api.nvim_create_augroup("UserLspConfig", { clear = true }),
+				group = group,
+
 				callback = function(ev)
-					local opts = { buffer = ev.buf, noremap = true, silent = true }
-					vim.keymap.set(
-						"n",
-						"gd",
-						vim.lsp.buf.definition,
-						vim.tbl_extend("force", opts, { desc = "Go to definition" })
-					)
-					vim.keymap.set(
-						"n",
-						"gr",
-						vim.lsp.buf.references,
-						vim.tbl_extend("force", opts, { desc = "Go to references" })
-					)
-					vim.keymap.set(
-						"n",
-						"K",
-						vim.lsp.buf.hover,
-						vim.tbl_extend("force", opts, { desc = "Hover documentation" })
-					)
-					vim.keymap.set(
-						"n",
-						"<leader>rn",
-						vim.lsp.buf.rename,
-						vim.tbl_extend("force", opts, { desc = "Rename symbol" })
-					)
-					vim.keymap.set(
-						"n",
-						"<leader>ca",
-						vim.lsp.buf.code_action,
-						vim.tbl_extend("force", opts, { desc = "Code action" })
-					)
+					local opts = {
+						buffer = ev.buf,
+						noremap = true,
+						silent = true,
+					}
+
+					local map = function(key, action, desc)
+						vim.keymap.set("n", key, action, {
+							buffer = ev.buf,
+							desc = desc,
+							silent = true,
+						})
+					end
+
+					map("gd", vim.lsp.buf.definition, "Go to definition")
+					map("gr", vim.lsp.buf.references, "Go to references")
+					map("K", vim.lsp.buf.hover, "Hover documentation")
+					map("<leader>rn", vim.lsp.buf.rename, "Rename symbol")
+					map("<leader>ca", vim.lsp.buf.code_action, "Code action")
 				end,
 			})
 		end,
 	},
 
-	--------------------------------------------------------------------
+	----------------------------------------------------------------
 	-- External formatters / tools
-	--------------------------------------------------------------------
+	----------------------------------------------------------------
 
 	{
 		"WhoIsSethDaniel/mason-tool-installer.nvim",
