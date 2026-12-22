@@ -1,3 +1,7 @@
+-- Leader keys
+vim.g.mapleader = " "
+vim.g.maplocalleader = " "
+
 -- Bootstrap lazy.nvim
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 
@@ -26,10 +30,6 @@ end
 
 vim.opt.rtp:prepend(lazypath)
 
--- Leader keys
-vim.g.mapleader = " "
-vim.g.maplocalleader = ","
-
 -- Setup lazy.nvim
 require("lazy").setup({
 	spec = {
@@ -38,4 +38,6 @@ require("lazy").setup({
 
 	-- Automatically check for plugin updates
 	checker = { enabled = true },
+
+	change_detection = { notify = false },
 })
