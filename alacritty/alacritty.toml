@@ -1,72 +1,61 @@
-# Linux console default colors
+# Base16 Black Metal 256 - alacritty color config
+# metalelf0 (https://github.com/metalelf0)
 
+# Default colors
 [colors.primary]
-background = "#14161b"
-foreground = "#E0E2EA"
-dim_foreground = "#C4C6CD"
-bright_foreground = "#E0E2EA"
+background = '0x000000'
+foreground = '0xc1c1c1'
 
+# Colors the cursor will use if `custom_cursor_colors` is true
 [colors.cursor]
-text = "#14161b"
-cursor = "#E0E2EA"
+text = '0x000000'
+cursor = '0xc1c1c1'
 
-[colors.vi_mode_cursor]
-text = "#14161b"
-cursor = "#E0E2EA"
-
-[colors.search.matches]
-foreground = "#14161b"
-background = "#6b5300"
-
-[colors.search.focused_match]
-foreground = "#14161b"
-background = "#fce094"
-
-[colors.footer_bar]
-foreground = "#14161b"
-background = "#7EDFDE"
-
-[colors.hints.start]
-foreground = "#14161b"
-background = "#E5ADB9"
-
-[colors.hints.end]
-foreground = "#14161b"
-background = "#7EDFDE"
-
-[colors.selection]
-text = "#E0E2EA"
-background = "#4f5258"
-
+# Normal colors
 [colors.normal]
-black = "#2c2e33"
-red = "#E5ADB9"
-green = "#A2DFC0"
-yellow = "#E3CA85"
-blue = "#95C5E5"
-magenta = "#E5B6E6"
-cyan = "#7EDFDE"
-white = "#C4C6CD"
+black = '0x000000'
+red = '0x5f8787'
+green = '0xdd9999'
+yellow = '0xa06666'
+blue = '0x888888'
+magenta = '0x999999'
+cyan = '0xaaaaaa'
+white = '0xc1c1c1'
 
+# Bright colors
 [colors.bright]
-black = "#4f5258"
-red = "#FFC0B9"
-green = "#B4F6C0"
-yellow = "#FCE094"
-blue = "#A6DBFF"
-magenta = "#FFCAFF"
-cyan = "#8CF8F7"
-white = "#9b9ea4"
+black = '0x333333'
+red = '0x5f8787'
+green = '0xdd9999'
+yellow = '0xa06666'
+blue = '0x888888'
+magenta = '0x999999'
+cyan = '0xaaaaaa'
+white = '0xc1c1c1'
 
-[colors.dim]
-black = "#2c2e33"
-red = "#E5ADB9"
-green = "#A2DFC0"
-yellow = "#E3CA85"
-blue = "#95C5E5"
-magenta = "#E5B6E6"
-cyan = "#7EDFDE"
-white = "#C4C6CD"
+[[colors.indexed_colors]]
+index = 16
+color = "0xaaaaaa"
+
+[[colors.indexed_colors]]
+index = 17
+color = "0x444444"
+
+[[colors.indexed_colors]]
+index = 18
+color = "0x121212"
+
+[[colors.indexed_colors]]
+index = 19
+color = "0x222222"
+
+[[colors.indexed_colors]]
+index = 20
+color = "0x999999"
+
+[[colors.indexed_colors]]
+index = 21
+color = "0x999999"
 
 [window]
 decorations = "none"
